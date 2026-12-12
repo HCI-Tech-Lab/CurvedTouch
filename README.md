@@ -1,6 +1,6 @@
 # CurvedTouch
 
-**Preview** · [Desktop screenshot](static/images/preview-desktop.jpg) · [Mobile screenshot](static/images/preview-mobile.jpg) · [Run locally](#local-preview)
+**[Project website](https://curvedtouch.hcitech.org/)** · [GitHub Pages preview](https://hci-tech-lab.github.io/CurvedTouch/) · [Desktop screenshot](static/images/preview-desktop.jpg) · [Mobile screenshot](static/images/preview-mobile.jpg) · [Run locally](#local-preview)
 
 [![CurvedTouch paper and Figure 16 showing proposed XR interfaces](static/images/preview-desktop.jpg)](static/images/preview-desktop.jpg)
 
