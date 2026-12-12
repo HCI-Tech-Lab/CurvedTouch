@@ -13,18 +13,10 @@
 
 ## Local preview
 
-This repository is private. The screenshots above show this revision. The custom domain may still serve an earlier version.
-
 Clone this repository or download and extract the ZIP. From the directory containing `index.html`, run the following command with Python 3.
 
 ```sh
 python3 -m http.server 8894 --bind 127.0.0.1
-```
-
-If the system Python on macOS prompts for developer tools, you can use the Python bundled with Codex when available.
-
-```sh
-"$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" -m http.server 8894 --bind 127.0.0.1
 ```
 
 Open [the local preview](http://127.0.0.1:8894/) in a browser. Press Ctrl+C in the terminal to stop the server. Use HTTP so the PDF viewer can load its local modules. The video, DOI and author links require internet access. Local previews do not send lab analytics.
@@ -61,6 +53,12 @@ The page presents the study setup and tasks (Figures 2 and 3), hand movements (F
   url = {https://doi.org/10.1145/3810236}
 }
 ```
+
+## Publishing notes
+
+- Keep this repository public so GitHub Pages can serve it on GitHub Free. Publish from the root of `main`.
+- Before publishing, review the page, metadata, screenshots and repository files. Remove local paths, drafting notes and tool branding. Keep the authors’ names, source references and license notices.
+- Include only materials cleared for public release. Check the paper, video and DOI links and refresh both previews after layout changes.
 
 ## Credits
 
