@@ -1,7 +1,7 @@
 'use strict';
 
 // Keep local previews out of the lab's GA4 property.
-if (location.hostname === 'curve.hcitech.org') {
+if (location.hostname === 'curvedtouch.hcitech.org') {
   const measurementId = 'G-L11CDKTS4E';
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
