@@ -12,13 +12,13 @@
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
 }
-body, h1, h2, h3, p, figure, fieldset, legend, ol, pre { margin: 0; padding: 0 }
+body, h1, h2, h3, p, figure, ol, pre { margin: 0; padding: 0 }
 body { line-height: 1.6 }
 ::selection { background: #c1dcff; color: #0a1936 }
 a { text-decoration: none; color: inherit }
 button, input { font: inherit; color: inherit }
 button, summary, label { cursor: pointer }
-:focus-visible, fieldset label:has(input:focus-visible) { outline: 3px solid #ed701e; outline-offset: 4px }
+:focus-visible { outline: 3px solid #ed701e; outline-offset: 4px }
 img, canvas { display: block; width: 100%; height: auto }
 svg { flex: none }
 .symbols { position: absolute; width: 0; height: 0 }
@@ -27,7 +27,7 @@ svg { flex: none }
 .skip:focus { top: 8px }
 .wrap { width: min(1180px, 88%); margin-inline: auto }
 header { position: sticky; z-index: 5; top: 0; background: #fffffff5; border-bottom: 1px solid #e4eaf4; backdrop-filter: blur(15px) }
-.nav, nav, .row, .lab, .brand, .textlink, .btn, .actions, .authors, .affiliations, .options, label, summary, .kicker, .eyebrow { display: flex; align-items: center }
+.nav, nav, .row, .lab, .brand, .textlink, .btn, .actions, .authors, .affiliations, label, summary, .kicker, .eyebrow { display: flex; align-items: center }
 .nav, .row { justify-content: space-between; gap: 20px }
 .nav { height: 74px; font-size: 14px; font-weight: 550; letter-spacing: -.015em }
 .brand { gap: 9px; font-size: 19px; font-weight: 720; letter-spacing: -.045em }
@@ -58,24 +58,7 @@ sup { position: relative; top: -.45em; vertical-align: baseline; font-size: .66e
 .btn:hover { border-color: #7c9cdc; background: white; box-shadow: 0 4px 10px #122c4d0f }
 .btn.primary { color: white; background: var(--blue); border-color: var(--blue); box-shadow: 0 5px 12px #1b56d729 }
 .primary:hover { background: #0e45ba }
-.explorer { text-align: center; position: relative; isolation: isolate; font-variant-numeric: tabular-nums }
-.explorer::before { content: ""; z-index: -1; position: absolute; inset: -20% -28% 0; background: radial-gradient(#557dc64a .95px, transparent 1px) center / 20px 20px; mask-image: radial-gradient(ellipse, black 34%, transparent 70%) }
-.model { position: relative; font-size: clamp(12px, 1vw, 14px) }
-.measure { position: absolute; text-align: left; color: #384d70; line-height: 1.3; font-weight: 500; letter-spacing: -.01em }
-.measure strong { color: var(--ink); display: block; font-size: 1.68em; font-weight: 650; letter-spacing: -.04em }
-.measure small { font-size: .68em; font-weight: 500 }
-.arc { left: 4%; top: 9% }
-.projection { right: 1%; top: 76% }
-fieldset { border: 0; margin: 8px auto 0; min-width: 0 }
-legend { margin: 0 auto 8px; font-weight: 620; font-size: 13px; letter-spacing: -.01em }
-.options { margin: auto; max-width: 440px; border: 1px solid #cfdbed; padding: 4px; background: #ffffffd4; box-shadow: 0 5px 18px #253e8009; border-radius: 13px }
-fieldset label { position: relative; justify-content: center; flex: 1; height: 39px; border-radius: 9px; color: #364761; font-size: 14px; font-weight: 570; letter-spacing: -.015em; gap: 7px }
-fieldset label:hover { background: #ebf3ff }
-fieldset label:has(:checked) { background: var(--blue); color: white; box-shadow: 0 2px 5px #1754df28 }
-fieldset label svg { stroke: currentColor; fill: none; stroke-width: 2; width: 21px; stroke-linecap: round }
-fieldset label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100% }
 figcaption { color: #576982; font-size: 14px; margin-top: 14px; line-height: 1.5 }
-.explorer figcaption { font-size: 13px; margin-top: 12px }
 .block { padding-block: clamp(64px, 6vw, 92px) }
 .lead { display: grid; grid-template-columns: 42fr 58fr; gap: 6%; align-items: center }
 .eyebrow { font-size: 12px; margin-bottom: 15px; letter-spacing: .14em }
@@ -84,6 +67,12 @@ h2 { font-size: clamp(35px, 3.55vw, 49px); line-height: 1.1; letter-spacing: -.0
 .photo { margin-top: 42px }
 .photo a { display: block; border-radius: 16px; padding: clamp(8px, 1.5vw, 22px); border: 1px solid var(--edge); background: white; cursor: zoom-in }
 .photo b { color: var(--ink) }
+.hero .hero-figure { margin-top: 0; text-align: left }
+.hero-figure a { box-shadow: 0 12px 36px #14428e10 }
+.hero-figure figcaption { text-wrap: pretty; color: #415471 }
+.hero-figure b { color: var(--blue) }
+.evidence { display: grid; gap: 24px; align-content: center }
+.evidence figcaption { margin-top: 10px }
 .methods { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; margin: 48px 0 24px }
 h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -.03em; line-height: 1.3; font-weight: 650 }
 h3 + p, .journal { color: var(--body); font-size: 16px; line-height: 1.7; letter-spacing: -.005em }
@@ -128,20 +117,18 @@ footer p a { text-decoration: underline; text-underline-offset: 2px }
   .split { grid-template-columns: 1.05fr 1fr }
   .authors { font-size: 14px; gap: 3px 12px }
   .affiliations { font-size: 13px }
-  .projection { right: 0 }
   .findings { gap: 4% }
 }
 @media (max-width: 940px) {
-  .split { grid-template-columns: minmax(0,1fr); text-align: center; gap: 22px; padding-block: 52px 40px }
+  .split { grid-template-columns: minmax(0,1fr); text-align: center; gap: 36px; padding-block: 52px 40px }
   .hero { background: radial-gradient(ellipse 72% 47% at 50% 72%, #dbeaff, transparent), linear-gradient(white, #f6faff) }
-  .intro, .explorer { width: min(100%,580px); margin-inline: auto }
+  .intro, .hero-figure { width: min(100%,580px); margin-inline: auto }
   .kicker, .authors, .actions, .affiliations { justify-content: center }
   .subtitle { margin: auto; max-width: 500px; font-size: 23px }
   h1 { font-size: clamp(50px, 10vw, 80px); margin: 15px 0 }
   .authors { margin-top: 22px; font-size: 16px; gap: 3px 16px }
   .actions { margin-top: 24px }
   .lead, .findings { grid-template-columns: minmax(0,1fr); gap: 22px }
-  .wide { display: none }
   .findings { margin-top: 36px; gap: 34px }
   .methods { gap: 24px }
   .wrap { width: 88% }
@@ -162,7 +149,8 @@ footer p a { text-decoration: underline; text-underline-offset: 2px }
   h3 { font-size: 20px }
   .block { padding-block: 50px }
   .player { margin-top: 18px }
-  .split { width: 92%; padding-block: 36px 30px; gap: 14px }
+  .split { width: 92%; padding-block: 36px 30px; gap: 30px }
+  .hero-figure figcaption { font-size: 13px; margin-top: 10px }
   .kicker { font-size: 11px; letter-spacing: .08em; gap: 8px }
   .kicker::before { display: none }
   .subtitle { font-size: clamp(17px,4.4vw,21px); max-width: 440px }
@@ -171,13 +159,6 @@ footer p a { text-decoration: underline; text-underline-offset: 2px }
   .actions { gap: 7px }
   .actions .btn, .btn { font-size: 13px; gap: 5px; min-height: 42px; padding: 0 12px; border-radius: 10px }
   .btn .icon { width: 16px; height: 16px }
-  .model { font-size: clamp(10px,2.62vw,13px) }
-  .arc { left: 2%; top: 6% }
-  .projection { top: 78% }
-  fieldset label { font-size: 13px; gap: 5px }
-  fieldset label svg { width: 17px }
-  fieldset { margin-top: 14px }
-  .explorer figcaption { font-size: 12px; max-width: 305px; margin-inline: auto; text-wrap: balance }
   .lead > p { font-size: 17px }
   .findings li { padding-left: 34px }
   pre { padding: 16px; font-size: 12px }
@@ -186,15 +167,11 @@ footer p a { text-decoration: underline; text-underline-offset: 2px }
   h1 { font-size: 12.3vw }
   .authors { column-gap: 7px }
   .actions .btn { padding-inline: 9px; font-size: 12px }
-  fieldset label { font-size: 12px; gap: 4px }
-  fieldset label svg { width: 15px }
 }
 @media (max-width: 360px) {
   .authors { max-width: 205px; margin-inline: auto; column-gap: 16px }
-  .btn .icon, fieldset label svg { display: none }
-  .options { padding: 2px }
+  .btn .icon { display: none }
   h2 { font-size: 30px }
-  .projection { right: -1% }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
