@@ -1,386 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Primary Meta Tags -->
-  <!-- TODO: Replace with your paper title and author names -->
-  <meta name="title" content="CurvedTouch - Yubin Lee">
-  <!-- TODO: Write a compelling 150-160 character description of your research -->
-  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Add 5-10 relevant keywords for your research area -->
-  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
-  <!-- TODO: List all authors -->
-  <meta name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="article">
-  <!-- TODO: Replace with your institution or lab name -->
-  <meta property="og:site_name" content="HCITech">
-  <!-- TODO: Same as paper title above -->
-  <meta property="og:title" content="CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface">
-  <!-- TODO: Same as description above -->
-  <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Replace with your actual website URL -->
-  <meta property="og:url" content="http://curve.hcitech.org/">
-  <!-- TODO: Create a 1200x630px preview image and update path -->
-  <meta property="og:image" content="http://curve.hcitech.org/static/images/main.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface - Research Preview">
-  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
-  <meta property="article:author" content="FIRST_AUTHOR_NAME">
-  <meta property="article:section" content="Research">
-  <meta property="article:tag" content="KEYWORD1">
-  <meta property="article:tag" content="KEYWORD2">
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <!-- TODO: Replace with your lab/institution Twitter handle -->
-  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
-  <!-- TODO: Replace with first author's Twitter handle -->
-  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
-  <!-- TODO: Same as paper title above -->
-  <meta name="twitter:title" content="CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface">
-  <!-- TODO: Same as description above -->
-  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
-  <!-- TODO: Same as social preview image above -->
-  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
-  <meta name="twitter:image:alt" content="CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface - Research Preview">
-
-  <!-- Academic/Research Specific -->
+  <title>CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface</title>
+  <meta name="description" content="How does a swipe on a curved surface move a cursor in XR? Compare the geometry and explore a study of tapping, dragging and tracing with 16 participants.">
+  <meta name="author" content="Yubin Lee, Liwei Chan, Geehyuk Lee, Sang Ho Yoon">
   <meta name="citation_title" content="CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface">
-  <meta name="citation_author" content="FIRST_AUTHOR_LAST, FIRST_AUTHOR_FIRST">
-  <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
-  <meta name="citation_publication_date" content="2024">
-  <meta name="citation_conference_title" content="CONFERENCE_NAME">
-  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
-  
-  <!-- Additional SEO -->
-  <meta name="theme-color" content="#2563eb">
-  <meta name="msapplication-TileColor" content="#2563eb">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  
-  <!-- Preconnect for performance -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
-  <link rel="preconnect" href="https://documentcloud.adobe.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
-
-  <!-- TODO: Replace with your paper title and authors -->
-  <title>CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface - Yubin Lee | Academic Research</title>
-  <!-- HCI Tech Lab · Google Analytics 4 -->
-  <script>
-    if (location.hostname === 'curve.hcitech.org') {
-      const measurementId = 'G-L11CDKTS4E';
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', measurementId, { page_title: document.title });
-      const tag = document.createElement('script');
-      tag.async = true;
-      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-      document.head.appendChild(tag);
-    }
-  </script>
-  
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="static/images/logo.ico">
-  <link rel="apple-touch-icon" href="static/images/logo.ico">
-  
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-  
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
-  
-  <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
-  <script defer src="static/js/index.js"></script>
-  
-  <!-- Structured Data for Academic Papers -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface",
-    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
-    "author": [
-      {
-        "@type": "Person",
-        "name": "FIRST_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      },
-      {
-        "@type": "Person",
-        "name": "SECOND_AUTHOR_NAME",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "INSTITUTION_NAME"
-        }
-      }
-    ],
-    "datePublished": "2024-01-01",
-    "publisher": {
-      "@type": "Organization",
-      "name": "CONFERENCE_OR_JOURNAL_NAME"
-    },
-    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
-    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
-    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
-    "abstract": "FULL_ABSTRACT_TEXT_HERE",
-    "citation": "BIBTEX_CITATION_HERE",
-    "isAccessibleForFree": true,
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "mainEntity": {
-      "@type": "WebPage",
-      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
-    },
-    "about": [
-      {
-        "@type": "Thing",
-        "name": "RESEARCH_AREA_1"
-      },
-      {
-        "@type": "Thing", 
-        "name": "RESEARCH_AREA_2"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- Website/Organization Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "INSTITUTION_OR_LAB_NAME",
-    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
-    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
-    "sameAs": [
-      "https://twitter.com/YOUR_TWITTER_HANDLE",
-      "https://github.com/YOUR_GITHUB_USERNAME"
-    ]
-  }
-  </script>
+  <meta name="citation_author" content="Lee, Yubin">
+  <meta name="citation_author" content="Chan, Liwei">
+  <meta name="citation_author" content="Lee, Geehyuk">
+  <meta name="citation_author" content="Yoon, Sang Ho">
+  <meta name="citation_publication_date" content="2026/06/15">
+  <meta name="citation_journal_title" content="Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies">
+  <meta name="citation_volume" content="10">
+  <meta name="citation_issue" content="2">
+  <meta name="citation_doi" content="10.1145/3810236">
+  <meta name="citation_pdf_url" content="https://curve.hcitech.org/static/pdfs/paper.pdf">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CurvedTouch · ACM IMWUT / UbiComp 2026">
+  <meta property="og:description" content="Explore how the shape of a touch surface changes cursor movement in extended reality.">
+  <meta property="og:image" content="https://curve.hcitech.org/static/images/preview-desktop.jpg">
+  <meta property="og:image:alt" content="CurvedTouch research page showing a swipe and its projection on a spherical surface.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/images/curve.svg">
+  <link rel="stylesheet" href="static/css/curvedtouch.css">
+  <script src="static/js/curvedtouch.js" defer></script>
 </head>
-<body>
-
-
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  
-  <main id="main-content">
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-            <!-- TODO: Replace with your paper title -->
-            <h1 class="title is-1 publication-title">CurvedTouch👇</h1>
-            <h2 class="title is-3">Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface</h2>
-            <div class="is-size-5 publication-authors">
-              <!-- TODO: Replace with your paper authors and their personal links -->
-              <span class="author-block">
-                <a href="FIRST AUTHOR PERSONAL LINK" target="_blank">Yubin Lee</a>,</span>
-                <span class="author-block">
-                  <a href="https://people.cs.nycu.edu.tw/~liweichan/" target="_blank">Liwei Chan</a>,</span>
-                  <span class="author-block">
-                    <a href="https://cs.kaist.ac.kr/people/view?idx=372&kind=faculty&menu=172" target="_blank">Geehyuk Lee</a>,</span>
-                    <span class="author-block">
-                    <a href="https://sanghoy.com/" target="_blank">Sang Ho Yoon</a>,</span>
-                  </span>
-                  </div>
-
-                  <div class="is-size-5 publication-authors">
-                    <!-- TODO: Replace with your institution and conference/journal info -->
-                    <span class="author-block">KAIST<br>Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT, UbiComp/ISWC 2026)</span>
-                  </div>
-
-                  <div class="column has-text-centered">
-                    <div class="publication-links">
-                         <!-- TODO: Update with your arXiv paper ID -->
-                      <span class="link-block">
-                        <a href="http://curve.hcitech.org/static/pdfs/paper.pdf" target="_blank"
-                        class="external-link button is-normal is-rounded is-dark">
-                        <span class="icon">
-                          <i class="fas fa-file-pdf"></i>
-                        </span>
-                        <span>Paper</span>
-                      </a>
-                    </span>
-
-
-                <!-- TODO: Update with your arXiv paper ID -->
-                <span class="link-block">
-                  <a href="https://dl.acm.org/doi/10.1145/3810236" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-doi"></i>
-                  </span>
-                  <span>DOI</span>
-                </a>
-              </span>
+<body id="top">
+  <a href="#main" class="skip">Skip to paper overview</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9zM13 3v6h6M9 13h6M9 17h4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.5v15l13-7.5z" stroke-linejoin="round" fill="currentColor"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 4V3H4v12h1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top"><img src="static/images/curve.svg" width="36" height="36" alt="">CurvedTouch</a>
+      <nav aria-label="Paper sections">
+        <a href="#study">Study</a>
+        <a href="#findings">Findings</a>
+        <a href="#video">Video</a>
+        <a href="#paper">Paper</a>
+        <a href="#citation">Cite</a>
+      </nav>
+      <a class="lab" href="https://hcitech.org/">HCI Tech Lab <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project">
+      <div class="wrap split">
+        <div class="intro">
+          <p class="kicker">ACM IMWUT <span>/</span> UbiComp 2026</p>
+          <h1 id="project">Curved<span>Touch</span></h1>
+          <p class="subtitle">Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface</p>
+          <div class="authors">
+            <a href="https://orcid.org/0009-0004-2771-1571">Yubin Lee<sup>1</sup></a>
+            <a href="https://orcid.org/0000-0002-7862-2817">Liwei Chan<sup>2</sup></a>
+            <a href="https://orcid.org/0000-0001-9674-6496">Geehyuk Lee<sup>1</sup></a>
+            <a href="https://orcid.org/0000-0002-3780-5350">Sang Ho Yoon<sup>1</sup></a>
+          </div>
+          <p class="affiliations"><span><sup>1</sup> KAIST</span> <span><sup>2</sup> National Yang Ming Chiao Tung University</span></p>
+          <div class="actions">
+            <a class="btn primary" href="static/pdfs/paper.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#file"/></svg>Paper PDF</a>
+            <a class="btn" href="#video"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch video</a>
+            <a class="btn" href="https://doi.org/10.1145/3810236" target="_blank" rel="noopener">DOI <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <figure class="explorer" aria-label="Interactive cursor mapping example">
+          <div class="model">
+            <canvas id="dome" width="1160" height="720" role="img" aria-label="A 60 mm swipe across a spherical cap and its projection onto the flat base."></canvas>
+            <div class="measure arc">Surface path<strong>60.0 <small>mm</small></strong></div>
+            <div class="measure projection">Projection<strong><output id="projected" aria-live="polite">55.7</output> <small>mm</small></strong></div>
+          </div>
+          <fieldset>
+            <legend>Surface radius</legend>
+            <div class="options">
+              <label><input type="radio" name="radius" value="0"><svg viewBox="0 0 24 15"><path d="M2 12h20"/></svg>Flat</label>
+              <label><input type="radio" name="radius" value="75"><svg viewBox="0 0 24 15"><path d="M2 12a16.67 16.67 0 0 1 20 0"/></svg>75 mm</label>
+              <label><input type="radio" name="radius" value="60"><svg viewBox="0 0 24 15"><path d="M2 12a13.33 13.33 0 0 1 20 0"/></svg>60 mm</label>
+              <label><input type="radio" name="radius" value="45" checked><svg viewBox="0 0 24 15"><path d="M2 12a10 10 0 0 1 20 0"/></svg>45 mm</label>
             </div>
-          </div>
+          </fieldset>
+          <figcaption>Switch the radius to compare a 60 mm swipe across four surfaces.</figcaption>
+          <noscript>Enable JavaScript to explore the surface model.</noscript>
+        </figure>
+      </div>
+    </section>
+
+    <section id="study" class="wrap block">
+      <div class="lead">
+        <div><p class="eyebrow">The study</p><h2>Can your arm work<br class="wide"> like a trackpad?</h2></div>
+        <p>In extended reality, you could draw on a desk or swipe along your forearm to move a cursor. On a curved surface, your finger travels farther than its flat projection. We asked how that difference changes precision, effort and the way people move their hands.</p>
+      </div>
+      <figure class="photo">
+        <a href="static/images/setup.webp" target="_blank" rel="noopener" aria-label="Open the study setup figure at full size"><img src="static/images/setup.webp" width="1681" height="550" alt="Three cursor tasks, four touch surfaces, finger and wrist tracking markers, and a participant wearing a Meta Quest 3 in the motion capture setup."></a>
+        <figcaption><b>Fig. 2</b> &nbsp; Sixteen participants saw a cursor in VR. Their hands and the physical touch surface stayed out of view.</figcaption>
+      </figure>
+      <div class="methods">
+        <div><h3>Four surfaces</h3><p>Each participant used a flat disc and three spherical caps with radii of 75, 60 and 45 mm. All four bases were 90 mm across.</p></div>
+        <div><h3>Three tasks</h3><p>Participants tapped targets, dragged a cursor and traced circles and squares. We tracked the index finger and wrist with eight markers.</p></div>
+        <div><h3>Two mappings</h3><p>For dragging and tracing, the cursor followed either the finger’s planar projection or the distance it traveled along the surface. Tapping used absolute position.</p></div>
+      </div>
+      <details class="tasks">
+        <summary>View the task diagrams <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <figure class="photo">
+          <a href="static/images/tasks.webp" aria-label="Open the task diagrams at full size" target="_blank" rel="noopener"><img loading="lazy" src="static/images/tasks.webp" width="2475" height="1194" alt="Tap uses an absolute cursor that follows a hovering finger. Drag and trace move a relative cursor only while the fingertip touches the surface."></a>
+          <figcaption><b>Fig. 3</b> &nbsp; Red borders indicate when the researchers recorded each movement.</figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <section id="findings" class="band">
+      <div class="wrap block">
+        <p class="eyebrow">Key findings</p>
+        <h2>What changes as the surface curves?</h2>
+        <div class="findings">
+          <ol>
+            <li><h3>Hands take over from fingers</h3><p>The biggest drop in performance and usability came between the 60 and 45 mm radii. On the steepest surface, people held their finger steadier and moved their whole hand.</p></li>
+            <li><h3>Small targets get harder to tap</h3><p>Taps spread farther apart on the steepest surface. Larger buttons and short actions such as undo are a better fit there. Save precise drawing for flatter surfaces.</p></li>
+            <li><h3>Distance matters on steep curves</h3><p>Participants rated distance-based mapping more usable on the steepest surface. It preserves how far the finger moves, even when its projection gets shorter.</p></li>
+          </ol>
+          <figure class="photo">
+            <a href="static/images/applications.webp" aria-label="Open the design examples at full size" target="_blank" rel="noopener"><img loading="lazy" src="static/images/applications.webp" width="1262" height="656" alt="An XR drawing tool assigns quick actions to curved areas. A proposed keyboard on the thigh uses larger keys along the sides."></a>
+            <figcaption><b>Fig. 16</b> &nbsp; Design concepts for an XR drawing workspace and a keyboard on the thigh.</figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-
-<!-- Teaser video-->
- <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <!-- Paper video. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          
-          <div class="publication-video">
-            <!-- Youtube embed code here -->
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/-IkHfwjtZ3Q?si=ZP_2fWALfSTGe3ob" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
+    <section class="wrap block media" id="video">
+      <div class="row">
+        <div><p class="eyebrow">HCI Tech Lab</p><h2>Project video</h2></div>
+        <a class="textlink" href="https://www.youtube.com/watch?v=gH4YKSG_dxE" target="_blank" rel="noopener">Watch on YouTube <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <iframe class="player" loading="lazy" title="CurvedTouch research video by HCI Tech Lab" src="https://www.youtube-nocookie.com/embed/gH4YKSG_dxE?rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </section>
+    <section class="wrap block paper" id="paper">
+      <div class="row">
+        <div><p class="eyebrow">ACM IMWUT · June 2026</p><h2>Research paper</h2></div>
+        <a class="textlink" href="https://doi.org/10.1145/3810236" target="_blank" rel="noopener">DOI 10.1145/3810236 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <p class="journal">Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies<br>Volume 10 · Issue 2 · Article 52 · 29 pages</p>
+      <details class="reader">
+        <summary><svg class="icon" aria-hidden="true"><use href="#file"/></svg> Read the paper here <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <p><a class="textlink" href="static/pdfs/paper.pdf" target="_blank" rel="noopener">Open the PDF in a new tab <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></p>
+        <div class="pdfbar" hidden>
+          <button type="button" class="btn" id="prev" aria-label="Previous page">←</button>
+          <label>Page <input id="page" type="number" inputmode="numeric" value="1" min="1" max="29"></label>
+          <span id="count">of 29</span>
+          <button type="button" class="btn" id="next" aria-label="Next page">→</button>
+          <button type="button" class="btn" id="zoom" aria-label="Enlarge page" aria-pressed="false">2×</button>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End teaser video -->
-
-<!-- Paper abstract -->
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <!-- TODO: Replace with your paper abstract -->
-          <p>
-            Extended reality (XR) systems now use everyday physical surfaces as touch input spaces. However, existing systems rely primarily on flat surfaces due to the given device form factor and sensing capabilities. Despite advancements in sensing technologies that allow touch input across surfaces with diverse curvatures, the effects of surface curvature on user behavior and performance in indirect XR touch interaction remain underexplored. To this end, we present CurvedTouch, a study that investigates the effects of surface curvature and cursor mapping methods on XR indirect touch interaction. We evaluated 4 surface curvatures (flat, R = 75mm, 60mm, and 45mm) and two cursor mapping methods (Projection-based and Distance-based) in a within-subject study by measuring task performance, behavioral pattern, workload, and usability. 16 participants performed the indirect Tap, Drag, and Trace task under certain conditions. Our results reveal that the task performance and usability significantly dropped for a curvature between R = 45mm and R = 60mm. As curvature increases, users change their input strategy from finger-level motion to whole-hand movement. Unlike prior findings in direct touch interaction, we found that minimum button size increases on a high curvature surface in an indirect touch scenario. For the cursor mapping method, distance-based mapping showed higher usability under high curvature. Based on these findings, we came up with design guidelines for interaction type, button size, interaction area, and cursor mapping method for the XR indirect touch interface on a curved surface.
-          </p>
+        <div role="status" id="pdf-status"></div>
+        <div class="sheet" hidden tabindex="0" role="region" aria-label="PDF preview">
+          <canvas aria-label="CurvedTouch paper" role="img"></canvas>
         </div>
+        <noscript>Use the link above to open the PDF.</noscript>
+      </details>
+    </section>
+    <section class="wrap block cite" id="citation">
+      <div class="row"><h2>Citation</h2>
+        <button id="copy-bib" class="btn" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
       </div>
-    </div>
-  </div>
-</section>
-<!-- End paper abstract -->
-
-
-
-
-
-
-
-
-
-
-
-<!-- Paper poster -->
-<section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Paper</h2>
-
-      <!-- TODO: Replace with your poster PDF -->
-      <iframe  src="static/pdfs/paper.pdf" width="100%" height="550">
-          </iframe>
-        
-      </div>
-    </div>
-  </section>
-<!--End paper poster -->
-
-
-
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
-          <span class="copy-text">Copy</span>
-        </button>
-      </div>
-      <pre id="bibtex-code"><code>@article{10.1145/3810236,
-author = {Lee, Yubin and Chan, Liwei and Lee, Geehyuk and Yoon, Sang Ho},
-title = {CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface},
-year = {2026},
-issue_date = {June 2026},
-publisher = {Association for Computing Machinery},
-address = {New York, NY, USA},
-volume = {10},
-number = {2},
-url = {https://doi.org/10.1145/3810236},
-doi = {10.1145/3810236},
-abstract = {Extended reality (XR) systems now use everyday physical surfaces as touch input spaces. However, existing systems rely primarily on flat surfaces due to the given device form factor and sensing capabilities. Despite advancements in sensing technologies that allow touch input across surfaces with diverse curvatures, the effects of surface curvature on user behavior and performance in indirect XR touch interaction remain underexplored. To this end, we present CurvedTouch, a study that investigates the effects of surface curvature and cursor mapping methods on XR indirect touch interaction. We evaluated 4 surface curvatures (flat, R = 75mm, 60mm, and 45mm) and two cursor mapping methods (Projection-based and Distance-based) in a within-subject study by measuring task performance, behavioral pattern, workload, and usability. 16 participants performed the indirect Tap, Drag, and Trace task under certain conditions. Our results reveal that the task performance and usability significantly dropped for a curvature between R = 45mm and R = 60mm. As curvature increases, users change their input strategy from finger-level motion to whole-hand movement. Unlike prior findings in direct touch interaction, we found that minimum button size increases on a high curvature surface in an indirect touch scenario. For the cursor mapping method, distance-based mapping showed higher usability under high curvature. Based on these findings, we came up with design guidelines for interaction type, button size, interaction area, and cursor mapping method for the XR indirect touch interface on a curved surface.},
-journal = {Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.},
-month = jun,
-articleno = {52},
-numpages = {29},
-keywords = {Extended Reality, Touch Input, Curved Surface, User Behavior, Interface Design, Design Guideline}
+      <pre><code id="bib">@article{lee2026curvedtouch,
+  author = {Lee, Yubin and Chan, Liwei and Lee, Geehyuk and Yoon, Sang Ho},
+  title = {{CurvedTouch}: Effects of Surface Curvature and Cursor Mapping Method for {XR} Touch Input on Curved Surface},
+  journal = {Proc. ACM Interact. Mob. Wearable Ubiquitous Technol.},
+  publisher = {Association for Computing Machinery},
+  year = {2026},
+  month = jun,
+  volume = {10},
+  number = {2},
+  articleno = {52},
+  numpages = {29},
+  doi = {10.1145/3810236},
+  url = {https://doi.org/10.1145/3810236}
 }</code></pre>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <p>Paper and figures © 2026 <a href="https://doi.org/10.1145/3810236">Yubin Lee, Liwei Chan, Geehyuk Lee and Sang Ho Yoon</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Figures converted to WebP. The interactive model is a geometric illustration.</p>
+      <a class="textlink" href="#top">Back to top ↑</a>
     </div>
-</section>
-<!--End BibTex citation -->
-
-
-  <footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Statcounter tracking code -->
-  
-<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
-
-    <!-- End of Statcounter Code -->
-
-  </body>
-  </html>
+  </footer>
+</body>
+</html>
