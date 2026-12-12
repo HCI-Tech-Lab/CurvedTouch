@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface</title>
-  <meta name="description" content="How does a swipe on a curved surface move a cursor in XR? Compare the geometry and explore a study of tapping, dragging and tracing with 16 participants.">
+  <meta name="description" content="Sixteen participants tapped, dragged and traced in XR. On the steepest surface (45 mm radius), they moved their wrists more and their finger joints less.">
   <meta name="author" content="Yubin Lee, Liwei Chan, Geehyuk Lee, Sang Ho Yoon">
   <meta name="citation_title" content="CurvedTouch: Effects of Surface Curvature and Cursor Mapping Method for XR Touch Input on Curved Surface">
   <meta name="citation_author" content="Lee, Yubin">
@@ -19,9 +19,9 @@
   <meta name="citation_pdf_url" content="https://curve.hcitech.org/static/pdfs/paper.pdf">
   <meta property="og:type" content="article">
   <meta property="og:title" content="CurvedTouch · ACM IMWUT / UbiComp 2026">
-  <meta property="og:description" content="Explore how the shape of a touch surface changes cursor movement in extended reality.">
+  <meta property="og:description" content="A study of surface curvature, hand movements and cursor mapping in extended reality with 16 participants.">
   <meta property="og:image" content="https://curve.hcitech.org/static/images/preview-desktop.jpg">
-  <meta property="og:image:alt" content="CurvedTouch research page showing a swipe and its projection on a spherical surface.">
+  <meta property="og:image:alt" content="CurvedTouch paper with proposed designs for an XR drawing workspace and a keyboard on the thigh.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="static/images/curve.svg">
   <link rel="stylesheet" href="static/css/curvedtouch.css">
@@ -69,39 +69,27 @@
             <a class="btn" href="https://doi.org/10.1145/3810236" target="_blank" rel="noopener">DOI <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
-        <figure class="explorer" aria-label="Interactive cursor mapping example">
-          <div class="model">
-            <canvas id="dome" width="1160" height="720" role="img" aria-label="A 60 mm swipe across a spherical cap and its projection onto the flat base."></canvas>
-            <div class="measure arc">Surface path<strong>60.0 <small>mm</small></strong></div>
-            <div class="measure projection">Projection<strong><output id="projected" aria-live="polite">55.7</output> <small>mm</small></strong></div>
-          </div>
-          <fieldset>
-            <legend>Surface radius</legend>
-            <div class="options">
-              <label><input type="radio" name="radius" value="0"><svg viewBox="0 0 24 15"><path d="M2 12h20"/></svg>Flat</label>
-              <label><input type="radio" name="radius" value="75"><svg viewBox="0 0 24 15"><path d="M2 12a16.67 16.67 0 0 1 20 0"/></svg>75 mm</label>
-              <label><input type="radio" name="radius" value="60"><svg viewBox="0 0 24 15"><path d="M2 12a13.33 13.33 0 0 1 20 0"/></svg>60 mm</label>
-              <label><input type="radio" name="radius" value="45" checked><svg viewBox="0 0 24 15"><path d="M2 12a10 10 0 0 1 20 0"/></svg>45 mm</label>
-            </div>
-          </fieldset>
-          <figcaption>Switch the radius to compare a 60 mm swipe across four surfaces.</figcaption>
-          <noscript>Enable JavaScript to explore the surface model.</noscript>
+        <figure class="photo hero-figure">
+          <a href="static/images/applications.webp" aria-label="Open Figure 16 at full size" target="_blank" rel="noopener">
+            <img src="static/images/applications.webp" width="1262" height="656" fetchpriority="high" alt="A drawing interface uses a desk for strokes and an arm for color selection. A thigh keyboard has wider keys along the sides.">
+          </a>
+          <figcaption><b>Fig. 16</b> &nbsp; Two proposed XR interfaces use surface curvature to guide tool placement and key size.</figcaption>
         </figure>
       </div>
     </section>
 
     <section id="study" class="wrap block">
       <div class="lead">
-        <div><p class="eyebrow">The study</p><h2>Can your arm work<br class="wide"> like a trackpad?</h2></div>
-        <p>In extended reality, you could draw on a desk or swipe along your forearm to move a cursor. On a curved surface, your finger travels farther than its flat projection. We asked how that difference changes precision, effort and the way people move their hands.</p>
+        <div><p class="eyebrow">The study</p><h2>How does curvature affect touch in XR?</h2></div>
+        <p>Sixteen participants used a physical surface to control a cursor in virtual reality. On the steepest surface (45 mm radius), they moved their wrists more and bent their fingers less. They also traced paths less accurately than on the 60 mm surface.</p>
       </div>
       <figure class="photo">
         <a href="static/images/setup.webp" target="_blank" rel="noopener" aria-label="Open the study setup figure at full size"><img src="static/images/setup.webp" width="1681" height="550" alt="Three cursor tasks, four touch surfaces, finger and wrist tracking markers, and a participant wearing a Meta Quest 3 in the motion capture setup."></a>
-        <figcaption><b>Fig. 2</b> &nbsp; Sixteen participants saw a cursor in VR. Their hands and the physical touch surface stayed out of view.</figcaption>
+        <figcaption><b>Fig. 2</b> &nbsp; Participants could see the cursor in the headset. Their hands and the physical surface stayed out of view.</figcaption>
       </figure>
       <div class="methods">
         <div><h3>Four surfaces</h3><p>Each participant used a flat disc and three spherical caps with radii of 75, 60 and 45 mm. All four bases were 90 mm across.</p></div>
-        <div><h3>Three tasks</h3><p>Participants tapped targets, dragged a cursor and traced circles and squares. We tracked the index finger and wrist with eight markers.</p></div>
+        <div><h3>Three tasks</h3><p>Participants tapped targets, dragged a cursor and traced circles and squares. An eight-marker setup tracked the index finger and wrist.</p></div>
         <div><h3>Two mappings</h3><p>For dragging and tracing, the cursor followed either the finger’s planar projection or the distance it traveled along the surface. Tapping used absolute position.</p></div>
       </div>
       <details class="tasks">
@@ -116,17 +104,23 @@
     <section id="findings" class="band">
       <div class="wrap block">
         <p class="eyebrow">Key findings</p>
-        <h2>What changes as the surface curves?</h2>
+        <h2>What changed on the steepest surface?</h2>
         <div class="findings">
           <ol>
-            <li><h3>Hands take over from fingers</h3><p>The biggest drop in performance and usability came between the 60 and 45 mm radii. On the steepest surface, people held their finger steadier and moved their whole hand.</p></li>
-            <li><h3>Small targets get harder to tap</h3><p>Taps spread farther apart on the steepest surface. Larger buttons and short actions such as undo are a better fit there. Save precise drawing for flatter surfaces.</p></li>
-            <li><h3>Distance matters on steep curves</h3><p>Participants rated distance-based mapping more usable on the steepest surface. It preserves how far the finger moves, even when its projection gets shorter.</p></li>
+            <li><h3>Dragging and tracing became harder</h3><p>At a radius of 45 mm, participants moved the cursor less efficiently during dragging and made larger tracing errors than at 60 mm.</p></li>
+            <li><h3>Taps spread farther apart</h3><p>Tap locations varied more on the 45 mm surface than on the 75 mm and flat surfaces. The authors recommend larger touch targets on steep curves.</p></li>
+            <li><h3>Cursor mapping affected ease of use</h3><p>With projection-based mapping, participants reported more effort and lower ease of use as curvature increased. Ratings stayed more consistent when the cursor followed the distance traveled along the surface.</p></li>
           </ol>
-          <figure class="photo">
-            <a href="static/images/applications.webp" aria-label="Open the design examples at full size" target="_blank" rel="noopener"><img loading="lazy" src="static/images/applications.webp" width="1262" height="656" alt="An XR drawing tool assigns quick actions to curved areas. A proposed keyboard on the thigh uses larger keys along the sides."></a>
-            <figcaption><b>Fig. 16</b> &nbsp; Design concepts for an XR drawing workspace and a keyboard on the thigh.</figcaption>
-          </figure>
+          <div class="evidence">
+            <figure class="photo">
+              <a href="static/images/hand-motion.webp" aria-label="Open Figure 13 at full size" target="_blank" rel="noopener"><img loading="lazy" src="static/images/hand-motion.webp" width="1681" height="370" alt="On a steep curve the wrist moves while the finger stays extended. On a gentle curve the finger bends and the wrist moves less."></a>
+              <figcaption><b>Fig. 13</b> &nbsp; Participants relied more on whole-hand movement as curvature increased.</figcaption>
+            </figure>
+            <figure class="photo">
+              <a href="static/images/cursor-mapping.webp" aria-label="Open Figure 15 at full size" target="_blank" rel="noopener"><img loading="lazy" src="static/images/cursor-mapping.webp" width="1681" height="373" alt="The red line follows the fingertip across each surface. The blue line shows the projection onto a flat plane."></a>
+              <figcaption><b>Fig. 15</b> &nbsp; The gap between the finger’s path and its flat projection grows with curvature.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -183,7 +177,7 @@
   </main>
   <footer>
     <div class="wrap row">
-      <p>Paper and figures © 2026 <a href="https://doi.org/10.1145/3810236">Yubin Lee, Liwei Chan, Geehyuk Lee and Sang Ho Yoon</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Figures converted to WebP. The interactive model is a geometric illustration.</p>
+      <p>Paper and figures © 2026 <a href="https://doi.org/10.1145/3810236">Yubin Lee, Liwei Chan, Geehyuk Lee and Sang Ho Yoon</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Figures converted to WebP.</p>
       <a class="textlink" href="#top">Back to top ↑</a>
     </div>
   </footer>

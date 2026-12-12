@@ -2,12 +2,12 @@
 
 **Preview** · [Desktop screenshot](static/images/preview-desktop.jpg) · [Mobile screenshot](static/images/preview-mobile.jpg) · [Run locally](#local-preview)
 
-[![Desktop preview of CurvedTouch, with an interactive model of the swipe and its projection](static/images/preview-desktop.jpg)](static/images/preview-desktop.jpg)
+[![CurvedTouch paper and Figure 16 showing proposed XR interfaces](static/images/preview-desktop.jpg)](static/images/preview-desktop.jpg)
 
 <details>
 <summary>Mobile preview</summary>
 
-<a href="static/images/preview-mobile.jpg"><img src="static/images/preview-mobile.jpg" alt="CurvedTouch mobile layout with surface controls below the title and links" width="325"></a>
+<a href="static/images/preview-mobile.jpg"><img src="static/images/preview-mobile.jpg" alt="CurvedTouch mobile layout with the drawing workspace and thigh keyboard from Figure 16" width="325"></a>
 
 </details>
 
@@ -27,9 +27,7 @@ If the system Python on macOS prompts for developer tools, you can use the Pytho
 "$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3" -m http.server 8894 --bind 127.0.0.1
 ```
 
-Open [the interactive preview](http://127.0.0.1:8894/) in a browser. Press Ctrl+C in the terminal to stop the server. Use HTTP so the PDF viewer can load its local modules. The video, DOI and author links require internet access. Local previews do not send lab analytics.
-
-Select **Flat**, **75 mm**, **60 mm** or **45 mm** to compare a 60 mm swipe with its planar projection. For a swipe centered on the apex, the projection is `2R sin(30/R)` mm, with the angle in radians. The figure illustrates the mapping geometry. Participant results are described in the paper.
+Open [the local preview](http://127.0.0.1:8894/) in a browser. Press Ctrl+C in the terminal to stop the server. Use HTTP so the PDF viewer can load its local modules. The video, DOI and author links require internet access. Local previews do not send lab analytics.
 
 ## Paper
 
@@ -40,6 +38,10 @@ Yubin Lee, Liwei Chan, Geehyuk Lee and Sang Ho Yoon
 ACM IMWUT, Vol. 10, No. 2, Article 52, June 2026 · UbiComp 2026
 
 [DOI 10.1145/3810236](https://doi.org/10.1145/3810236) · [Paper PDF](static/pdfs/paper.pdf) · [Official HCI Tech Lab video](https://www.youtube.com/watch?v=gH4YKSG_dxE)
+
+The study compared indirect touch on a flat disc and three curved surfaces with 16 participants. On the steepest surface, participants moved their wrists more and bent their fingers less. They also made larger tracing errors than on the 60 mm surface.
+
+The page presents the study setup and tasks (Figures 2 and 3), hand movements (Figure 13), cursor mapping (Figure 15) and proposed design applications (Figure 16).
 
 ## Citation
 
@@ -62,4 +64,4 @@ ACM IMWUT, Vol. 10, No. 2, Article 52, June 2026 · UbiComp 2026
 
 ## Credits
 
-The [paper](https://doi.org/10.1145/3810236) and Figures 2, 3 and 16 are © 2026 Yubin Lee, Liwei Chan, Geehyuk Lee and Sang Ho Yoon, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures are converted to WebP. The optional in-page reader uses [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438 under the [Apache License 2.0](static/js/pdfjs-LICENSE.txt).
+The [paper](https://doi.org/10.1145/3810236) and Figures 2, 3, 13, 15 and 16 are © 2026 Yubin Lee, Liwei Chan, Geehyuk Lee and Sang Ho Yoon, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures are converted to WebP. The optional in-page reader uses [Mozilla PDF.js](https://mozilla.github.io/pdf.js/) 6.5.438 under the [Apache License 2.0](static/js/pdfjs-LICENSE.txt).
